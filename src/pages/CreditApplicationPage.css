@@ -1,0 +1,266 @@
+/* ════════════════════════════════════════════════════════════
+   PrimeServe — Credit Application Page
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Hero ────────────────────────────────────────────────── */
+.credit-app__hero {
+    text-align: center;
+    padding: var(--space-14) var(--space-8) var(--space-10);
+    background: var(--gradient-primary);
+    color: var(--neutral-0);
+}
+
+.credit-app__hero-icon {
+    color: #FBBF24;
+    margin-bottom: var(--space-4);
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.credit-app__hero h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 800;
+    color: var(--neutral-0);
+    margin: 0 0 var(--space-3) 0;
+}
+
+.credit-app__hero p {
+    font-size: var(--text-body);
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* ── Form Section ────────────────────────────────────────── */
+.credit-app__form-section {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--space-10) var(--space-6);
+}
+
+.credit-app__form {
+    background: var(--neutral-0);
+    border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-sm);
+}
+
+.credit-app__form-heading {
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--color-navy-700);
+    margin: var(--space-6) 0 var(--space-4) 0;
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--neutral-100);
+}
+
+.credit-app__form-heading:first-child {
+    margin-top: 0;
+}
+
+.credit-app__form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+}
+
+.credit-app__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.credit-app__field--full {
+    grid-column: 1 / -1;
+}
+
+.credit-app__field label {
+    font-size: var(--text-caption);
+    font-weight: 600;
+    color: var(--neutral-600);
+}
+
+.credit-app__field input,
+.credit-app__field select,
+.credit-app__field textarea {
+    padding: 10px 14px;
+    font-size: var(--text-body-sm);
+    font-family: var(--font-primary);
+    color: var(--color-navy-700);
+    border: 1px solid var(--neutral-300);
+    border-radius: var(--radius-md);
+    background: var(--neutral-0);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.credit-app__field input:focus,
+.credit-app__field select:focus,
+.credit-app__field textarea:focus {
+    outline: none;
+    border-color: var(--color-teal);
+    box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.1);
+}
+
+.credit-app__field input::placeholder,
+.credit-app__field textarea::placeholder {
+    color: var(--neutral-400);
+}
+
+.credit-app__field textarea {
+    resize: vertical;
+}
+
+.credit-app__field select {
+    cursor: pointer;
+    appearance: auto;
+}
+
+/* ── Submit Button ───────────────────────────────────────── */
+.credit-app__submit {
+    display: block;
+    width: 100%;
+    margin-top: var(--space-6);
+    padding: 14px var(--space-6);
+    font-size: var(--text-body);
+    font-weight: 700;
+    font-family: var(--font-primary);
+    color: var(--neutral-0);
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.credit-app__submit:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ── Support Section ─────────────────────────────────────── */
+.credit-app__support {
+    text-align: center;
+    margin-top: var(--space-8);
+    padding: var(--space-6);
+    background: var(--neutral-50);
+    border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-xl);
+}
+
+.credit-app__support h3 {
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--color-navy-700);
+    margin: 0 0 var(--space-1) 0;
+}
+
+.credit-app__support>p {
+    font-size: var(--text-body-sm);
+    color: var(--neutral-500);
+    margin: 0 0 var(--space-4) 0;
+}
+
+.credit-app__support-links {
+    display: flex;
+    gap: var(--space-6);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.credit-app__support-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-body-sm);
+    font-weight: 600;
+    color: var(--color-teal);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.credit-app__support-links a:hover {
+    color: var(--color-navy-700);
+}
+
+/* ── Success State ───────────────────────────────────────── */
+.credit-app__success {
+    text-align: center;
+    max-width: 560px;
+    margin: var(--space-16) auto;
+    padding: var(--space-10) var(--space-8);
+}
+
+.credit-app__success-icon {
+    color: var(--color-success);
+    margin-bottom: var(--space-4);
+}
+
+.credit-app__success h1 {
+    font-size: var(--text-h3);
+    font-weight: 700;
+    color: var(--color-navy-700);
+    margin: 0 0 var(--space-3) 0;
+}
+
+.credit-app__success>p {
+    font-size: var(--text-body);
+    color: var(--neutral-500);
+    line-height: 1.7;
+    margin: 0 0 var(--space-2) 0;
+}
+
+.credit-app__success-ref {
+    font-size: var(--text-body-sm);
+    color: var(--neutral-400);
+    margin-bottom: var(--space-6) !important;
+}
+
+.credit-app__support-box {
+    margin-top: var(--space-6);
+    padding: var(--space-5);
+    background: var(--neutral-50);
+    border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-lg);
+}
+
+.credit-app__support-box h3 {
+    font-size: var(--text-body-sm);
+    font-weight: 700;
+    color: var(--color-navy-700);
+    margin: 0 0 var(--space-1) 0;
+}
+
+.credit-app__support-box>p {
+    font-size: var(--text-caption);
+    color: var(--neutral-500);
+    margin: 0 0 var(--space-3) 0;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .credit-app__hero {
+        padding: var(--space-10) var(--space-5) var(--space-8);
+    }
+
+    .credit-app__form-section {
+        padding: var(--space-6) var(--space-4);
+    }
+
+    .credit-app__form {
+        padding: var(--space-5);
+    }
+
+    .credit-app__form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .credit-app__support-links {
+        flex-direction: column;
+        align-items: center;
+    }
+}

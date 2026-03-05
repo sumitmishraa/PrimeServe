@@ -1,0 +1,254 @@
+/* ════════════════════════════════════════════════════════════
+   PrimeServe — Product Card Component
+   Used in catalog grid and product listings
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Card Container ──────────────────────────────────────── */
+.product-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--neutral-0);
+    border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+}
+
+/* ── Image Container ─────────────────────────────────────── */
+.product-card__image-wrapper {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--neutral-100);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.product-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-card__image {
+    transform: scale(1.05);
+}
+
+/* Placeholder for missing images */
+.product-card__image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-subtle);
+    color: var(--neutral-400);
+}
+
+/* ── Stock Badge ─────────────────────────────────────────── */
+.product-card__stock-badge {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    padding: 3px 10px;
+    font-size: var(--text-caption);
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    z-index: 2;
+}
+
+.product-card__stock-badge--in-stock {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--color-success-dark);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.product-card__stock-badge--low-stock {
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--color-warning-dark);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.product-card__stock-badge--out-of-stock {
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--color-error-dark);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+/* ── Favorite Button ─────────────────────────────────────── */
+.product-card__favorite {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    color: var(--neutral-400);
+    transition: all 0.2s ease;
+    z-index: 2;
+    padding: 0;
+}
+
+.product-card__favorite:hover {
+    color: var(--color-error);
+    background: rgba(255, 255, 255, 0.95);
+    transform: scale(1.1);
+}
+
+.product-card__favorite--active {
+    color: var(--color-error);
+}
+
+/* ── Card Body ───────────────────────────────────────────── */
+.product-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: var(--space-4);
+    gap: var(--space-2);
+}
+
+.product-card__sku {
+    font-size: var(--text-caption);
+    font-weight: 500;
+    color: var(--neutral-400);
+    letter-spacing: 0.02em;
+}
+
+.product-card__name {
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--color-navy-700);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+}
+
+/* ── Rating ──────────────────────────────────────────────── */
+.product-card__rating {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.product-card__stars {
+    display: flex;
+    gap: 1px;
+    color: #FBBF24;
+}
+
+.product-card__stars svg {
+    fill: currentColor;
+}
+
+.product-card__stars--empty svg {
+    fill: var(--neutral-200);
+    color: var(--neutral-200);
+}
+
+.product-card__review-count {
+    font-size: var(--text-caption);
+    color: var(--neutral-500);
+}
+
+/* ── Price Section ───────────────────────────────────────── */
+.product-card__price-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: auto;
+}
+
+.product-card__price {
+    font-size: var(--text-h5);
+    font-weight: 700;
+    color: var(--color-navy);
+}
+
+.product-card__unit {
+    font-size: var(--text-caption);
+    font-weight: 400;
+    color: var(--neutral-500);
+}
+
+.product-card__bulk-indicator {
+    font-size: var(--text-caption);
+    font-weight: 500;
+    color: var(--color-teal);
+}
+
+/* ── Quick Add Button ────────────────────────────────────── */
+.product-card__add-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    width: 100%;
+    padding: 10px var(--space-4);
+    margin-top: var(--space-3);
+    font-size: var(--text-body-sm);
+    font-weight: 600;
+    color: var(--neutral-0);
+    background: var(--color-teal);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.product-card__add-btn:hover:not(:disabled) {
+    background: var(--color-teal-700);
+    transform: translateY(-1px);
+}
+
+.product-card__add-btn:active:not(:disabled) {
+    background: var(--color-teal-900);
+    transform: translateY(0);
+}
+
+.product-card__add-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--neutral-300);
+}
+
+.product-card__add-btn--added {
+    background: var(--color-success);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .product-card__body {
+        padding: var(--space-3);
+    }
+
+    .product-card__name {
+        font-size: var(--text-body-sm);
+    }
+
+    .product-card__price {
+        font-size: var(--text-body);
+    }
+
+    .product-card__add-btn {
+        padding: 8px var(--space-3);
+        font-size: var(--text-caption);
+    }
+}

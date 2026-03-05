@@ -1,0 +1,92 @@
+/* ════════════════════════════════════════════════════════════
+   PrimeServe — Tabs Component
+   Accessible tabbed interface with keyboard navigation
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Tabs Container ───────────────────────────────────────── */
+.tabs {
+    width: 100%;
+}
+
+/* ── Tab List ─────────────────────────────────────────────── */
+.tabs__list {
+    display: flex;
+    gap: var(--space-1);
+    border-bottom: 2px solid var(--neutral-200);
+    margin-bottom: var(--space-6);
+}
+
+/* ── Individual Tab ───────────────────────────────────────── */
+.tabs__tab {
+    position: relative;
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--text-body);
+    font-weight: 500;
+    color: var(--neutral-600);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all var(--duration-fast) var(--ease-default);
+}
+
+.tabs__tab:hover:not(.tabs__tab--disabled) {
+    color: var(--color-teal-700);
+    background: rgba(6, 148, 162, 0.05);
+}
+
+.tabs__tab:focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+/* ── Active Tab ───────────────────────────────────────────── */
+.tabs__tab--active {
+    color: var(--color-teal);
+    border-bottom-color: var(--color-teal);
+    font-weight: 600;
+}
+
+/* ── Disabled Tab ─────────────────────────────────────────── */
+.tabs__tab--disabled {
+    color: var(--neutral-300);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.tabs__tab--disabled:hover {
+    color: var(--neutral-300);
+    background: transparent;
+}
+
+/* ── Tab Panel ────────────────────────────────────────────── */
+.tabs__panel {
+    animation: fadeIn var(--duration-fast) var(--ease-default);
+}
+
+/* ── Animation ────────────────────────────────────────────── */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .tabs__list {
+        gap: 0;
+    }
+
+    .tabs__tab {
+        padding: var(--space-3) var(--space-4);
+        font-size: var(--text-body-sm);
+    }
+}

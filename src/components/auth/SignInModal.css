@@ -1,0 +1,215 @@
+/* ════════════════════════════════════════════════════════════
+   PrimeServe — Sign In / Register Modal
+   ════════════════════════════════════════════════════════════ */
+
+.auth-modal__intro {
+    text-align: center;
+    margin-bottom: var(--space-5);
+}
+
+.auth-modal__intro h3 {
+    font-size: var(--text-h4);
+    font-weight: 700;
+    color: var(--color-navy-700);
+    margin: 0 0 var(--space-1) 0;
+}
+
+.auth-modal__intro p {
+    font-size: var(--text-body-sm);
+    color: var(--neutral-500);
+    margin: 0;
+}
+
+/* ── Form Layout ─────────────────────────────────────────── */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.auth-form__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.auth-form__label {
+    font-size: var(--text-body-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.auth-form__input {
+    height: 46px;
+    padding: 0 var(--space-4);
+    font-size: var(--text-body-sm);
+    font-family: var(--font-primary);
+    color: var(--text-primary);
+    background: var(--neutral-0);
+    border: 1.5px solid var(--neutral-200);
+    border-radius: var(--radius-md);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-form__input:focus {
+    outline: none;
+    border-color: var(--color-teal);
+    box-shadow: 0 0 0 3px rgba(6, 148, 162, 0.15);
+}
+
+.auth-form__input--error {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+.auth-form__error {
+    font-size: var(--text-caption);
+    color: var(--color-error);
+    margin-top: 2px;
+}
+
+/* ── Password field ──────────────────────────────────────── */
+.auth-form__password-wrapper {
+    position: relative;
+}
+
+.auth-form__password-wrapper .auth-form__input {
+    width: 100%;
+    padding-right: 44px;
+}
+
+.auth-form__password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--neutral-400);
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s ease;
+}
+
+.auth-form__password-toggle:hover {
+    color: var(--neutral-600);
+}
+
+/* ── Row for 2 fields side by side ───────────────────────── */
+.auth-form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+}
+
+@media (max-width: 480px) {
+    .auth-form__row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Terms checkbox ──────────────────────────────────────── */
+.auth-form__terms {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+}
+
+.auth-form__terms input {
+    margin-top: 3px;
+    accent-color: var(--color-teal);
+    flex-shrink: 0;
+}
+
+.auth-form__terms label {
+    font-size: var(--text-caption);
+    color: var(--neutral-500);
+    line-height: 1.4;
+}
+
+.auth-form__terms a {
+    color: var(--color-teal);
+    text-decoration: none;
+}
+
+.auth-form__terms a:hover {
+    text-decoration: underline;
+}
+
+/* ── Submit Button ───────────────────────────────────────── */
+.auth-form__submit {
+    width: 100%;
+    padding: 14px var(--space-6);
+    font-size: var(--text-body-sm);
+    font-weight: 600;
+    font-family: var(--font-primary);
+    color: var(--neutral-0);
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-form__submit:hover:not(:disabled) {
+    background: var(--gradient-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.auth-form__submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ── Divider ─────────────────────────────────────────────── */
+.auth-form__divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--neutral-400);
+    font-size: var(--text-caption);
+}
+
+.auth-form__divider::before,
+.auth-form__divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--neutral-200);
+}
+
+/* ── Success State ───────────────────────────────────────── */
+.auth-success {
+    text-align: center;
+    padding: var(--space-8) var(--space-4);
+}
+
+.auth-success__icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-success-light);
+    border-radius: var(--radius-full);
+    color: var(--color-success);
+}
+
+.auth-success h3 {
+    font-size: var(--text-h4);
+    font-weight: 700;
+    color: var(--color-navy-700);
+    margin: 0 0 var(--space-2) 0;
+}
+
+.auth-success p {
+    font-size: var(--text-body-sm);
+    color: var(--neutral-500);
+    margin: 0;
+}

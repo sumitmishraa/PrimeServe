@@ -1,0 +1,28 @@
+/* ════════════════════════════════════════════════════════════
+   Card Component — Glass effect with hover elevation
+   Matches design.md §9.2
+   ════════════════════════════════════════════════════════════ */
+
+.card {
+    background: var(--glass-standard-bg);
+    backdrop-filter: blur(var(--glass-standard-blur));
+    -webkit-backdrop-filter: blur(var(--glass-standard-blur));
+    border: var(--glass-standard-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+    padding: var(--space-6);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card--hoverable:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+}
+
+.card--no-padding {
+    padding: 0;
+}
+
+.card--flush {
+    border-radius: 0;
+}

@@ -1,0 +1,263 @@
+/* ════════════════════════════════════════════════════════════
+   PrimeServe — Careers Page
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Hero ────────────────────────────────────────────────── */
+.careers-hero {
+    text-align: center;
+    padding: var(--space-16) var(--space-8) var(--space-12);
+    background: var(--gradient-subtle);
+}
+
+.careers-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 6px 16px;
+    font-size: var(--text-caption);
+    font-weight: 600;
+    color: var(--color-teal);
+    background: var(--color-teal-50);
+    border: 1px solid rgba(6, 148, 162, 0.2);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-5);
+}
+
+.careers-hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 var(--space-4) 0;
+}
+
+.careers-hero p {
+    font-size: var(--text-h5);
+    color: var(--neutral-600);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* ── Section Common ──────────────────────────────────────── */
+.careers-section {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: var(--space-12) var(--space-8);
+}
+
+.careers-section__header {
+    text-align: center;
+    margin-bottom: var(--space-8);
+}
+
+.careers-section__header h2 {
+    font-size: var(--text-h3);
+    font-weight: 700;
+    color: var(--color-navy-700);
+    margin: 0 0 var(--space-2) 0;
+}
+
+.careers-section__header p {
+    font-size: var(--text-body);
+    color: var(--neutral-500);
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+/* ── Culture Cards ───────────────────────────────────────── */
+.careers-culture {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+}
+
+.careers-culture-card {
+    text-align: center;
+    padding: var(--space-8);
+    background: var(--neutral-0);
+    border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-xl);
+    transition: all 0.3s ease;
+}
+
+.careers-culture-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-teal);
+}
+
+.careers-culture-card__icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-teal-50);
+    border-radius: var(--radius-full);
+    color: var(--color-teal);
+}
+
+.careers-culture-card h3 {
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--color-navy-700);
+    margin: 0 0 var(--space-2) 0;
+}
+
+.careers-culture-card p {
+    font-size: var(--text-body-sm);
+    color: var(--neutral-500);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ── Perks Grid ──────────────────────────────────────────── */
+.careers-perks {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-5);
+}
+
+.careers-perk {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--neutral-0);
+    border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-lg);
+}
+
+.careers-perk__icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-subtle);
+    border-radius: var(--radius-md);
+    color: var(--color-teal);
+    flex-shrink: 0;
+}
+
+.careers-perk h4 {
+    font-size: var(--text-body-sm);
+    font-weight: 600;
+    color: var(--color-navy-700);
+    margin: 0 0 2px 0;
+}
+
+.careers-perk p {
+    font-size: var(--text-caption);
+    color: var(--neutral-500);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ── Open Positions ──────────────────────────────────────── */
+.careers-positions-empty {
+    text-align: center;
+    padding: var(--space-12) var(--space-8);
+    background: var(--neutral-0);
+    border: 2px dashed var(--neutral-200);
+    border-radius: var(--radius-xl);
+}
+
+.careers-positions-empty__icon {
+    color: var(--neutral-300);
+    margin-bottom: var(--space-4);
+}
+
+.careers-positions-empty h3 {
+    font-size: var(--text-h4);
+    font-weight: 700;
+    color: var(--color-navy-700);
+    margin: 0 0 var(--space-2) 0;
+}
+
+.careers-positions-empty p {
+    font-size: var(--text-body-sm);
+    color: var(--neutral-500);
+    max-width: 400px;
+    margin: 0 auto var(--space-5);
+    line-height: 1.6;
+}
+
+/* ── Newsletter ──────────────────────────────────────────── */
+.careers-newsletter {
+    display: flex;
+    gap: var(--space-3);
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.careers-newsletter__input {
+    flex: 1;
+    padding: 12px var(--space-4);
+    font-size: var(--text-body-sm);
+    font-family: var(--font-primary);
+    color: var(--text-primary);
+    background: var(--neutral-0);
+    border: 1.5px solid var(--neutral-300);
+    border-radius: var(--radius-md);
+    transition: border-color 0.2s ease;
+}
+
+.careers-newsletter__input:focus {
+    outline: none;
+    border-color: var(--color-teal);
+    box-shadow: 0 0 0 3px rgba(6, 148, 162, 0.12);
+}
+
+.careers-newsletter__btn {
+    padding: 12px var(--space-6);
+    font-size: var(--text-body-sm);
+    font-weight: 600;
+    font-family: var(--font-primary);
+    color: var(--neutral-0);
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.careers-newsletter__btn:hover {
+    background: var(--gradient-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .careers-perks {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .careers-hero {
+        padding: var(--space-10) var(--space-5) var(--space-8);
+    }
+
+    .careers-section {
+        padding: var(--space-8) var(--space-5);
+    }
+
+    .careers-culture {
+        grid-template-columns: 1fr;
+    }
+
+    .careers-perks {
+        grid-template-columns: 1fr;
+    }
+
+    .careers-newsletter {
+        flex-direction: column;
+    }
+}

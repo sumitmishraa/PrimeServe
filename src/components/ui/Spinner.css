@@ -1,0 +1,20 @@
+/* ════════════════════════════════════════════════════════════
+   Spinner Component — Animated loading indicator
+   Matches design.md §12.4
+   ════════════════════════════════════════════════════════════ */
+
+.spinner {
+    border: 3px solid var(--neutral-200);
+    border-top-color: var(--color-teal);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
+}
+
+.spinner--sm {
+    border-width: 2px;
+}
+
+.spinner--lg {
+    border-width: 4px;
+}

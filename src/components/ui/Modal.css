@@ -1,0 +1,160 @@
+/* ════════════════════════════════════════════════════════════
+   PrimeServe — Modal Component
+   Accessible modal dialog with glassmorphism effect
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Backdrop ─────────────────────────────────────────────── */
+.modal__backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+    background-color: rgba(26, 54, 93, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: fadeIn var(--duration-normal) var(--ease-default);
+    overflow-y: auto;
+}
+
+/* ── Modal Content ────────────────────────────────────────── */
+.modal__content {
+    width: 100%;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid var(--neutral-200, #e5e7eb);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 16px 48px rgba(26, 54, 93, 0.25);
+    animation: scaleIn var(--duration-normal) var(--ease-bounce);
+}
+
+/* ── Size Variants ────────────────────────────────────────── */
+.modal__content--sm {
+    max-width: 400px;
+}
+
+.modal__content--md {
+    max-width: 560px;
+}
+
+.modal__content--lg {
+    max-width: 800px;
+}
+
+.modal__content--xl {
+    max-width: 1080px;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-6);
+    border-bottom: 1px solid var(--neutral-200);
+}
+
+.modal__title {
+    font-size: var(--text-h5);
+    font-weight: 700;
+    color: var(--color-navy-900);
+    margin: 0;
+}
+
+.modal__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--neutral-500);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-default);
+}
+
+.modal__close:hover {
+    background: var(--neutral-100);
+    color: var(--color-navy-700);
+}
+
+.modal__close:focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+}
+
+/* ── Body ─────────────────────────────────────────────────── */
+.modal__body {
+    padding: var(--space-5);
+}
+
+/* Remove padding when modal has no title (content manages its own padding) */
+.modal__body:first-child {
+    padding: var(--space-6);
+}
+
+/* ── Animations ───────────────────────────────────────────── */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (min-width: 641px) {
+    .modal__header {
+        padding: var(--space-6) var(--space-8);
+    }
+
+    .modal__body {
+        padding: var(--space-6) var(--space-8);
+    }
+
+    .modal__body:first-child {
+        padding: var(--space-6) var(--space-8);
+    }
+}
+
+/* ── Scrollbar Styling ────────────────────────────────────── */
+.modal__content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal__content::-webkit-scrollbar-track {
+    background: var(--neutral-100);
+    border-radius: var(--radius-full);
+}
+
+.modal__content::-webkit-scrollbar-thumb {
+    background: var(--neutral-300);
+    border-radius: var(--radius-full);
+}
+
+.modal__content::-webkit-scrollbar-thumb:hover {
+    background: var(--neutral-400);
+}

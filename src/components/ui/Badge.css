@@ -1,0 +1,72 @@
+/* ════════════════════════════════════════════════════════════
+   Badge Component — Status variant pills
+   Matches design.md §9.3
+   ════════════════════════════════════════════════════════════ */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 4px 12px;
+    font-size: var(--text-caption);
+    font-weight: 600;
+    line-height: 1.5;
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+/* ── Default ────────────────────────────────────── */
+.badge--default {
+    background: var(--glass-light-bg);
+    backdrop-filter: blur(var(--glass-light-blur));
+    -webkit-backdrop-filter: blur(var(--glass-light-blur));
+    border: var(--glass-light-border);
+    color: var(--neutral-600);
+}
+
+/* ── Success ────────────────────────────────────── */
+.badge--success {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--color-success-dark);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+/* ── Warning ────────────────────────────────────── */
+.badge--warning {
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--color-warning-dark);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+/* ── Error ──────────────────────────────────────── */
+.badge--error {
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--color-error-dark);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+/* ── Info ───────────────────────────────────────── */
+.badge--info {
+    background: rgba(6, 148, 162, 0.12);
+    color: var(--color-info-dark);
+    border: 1px solid rgba(6, 148, 162, 0.25);
+}
+
+/* ── Pro (Gradient) ─────────────────────────────── */
+.badge--pro {
+    background: var(--gradient-primary);
+    color: var(--neutral-0);
+    border: none;
+}
+
+/* ── Badge icon ─────────────────────────────────── */
+.badge__icon {
+    display: inline-flex;
+    align-items: center;
+}
+
+.badge__icon svg {
+    width: 12px;
+    height: 12px;
+}

@@ -1,0 +1,109 @@
+/* ════════════════════════════════════════════════════════════
+   PrimeServe — Breadcrumb Component
+   Navigation breadcrumb trail
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Breadcrumb Container ─────────────────────────────────── */
+.breadcrumb {
+    width: 100%;
+    padding: var(--space-4) 0;
+}
+
+.breadcrumb__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Breadcrumb Item ──────────────────────────────────────── */
+.breadcrumb__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* ── Breadcrumb Link ──────────────────────────────────────── */
+.breadcrumb__link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-body-sm);
+    font-weight: 400;
+    color: var(--neutral-600);
+    text-decoration: none;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    transition: all var(--duration-fast) var(--ease-default);
+}
+
+.breadcrumb__link:hover {
+    color: var(--color-teal-700);
+    background: rgba(6, 148, 162, 0.08);
+}
+
+.breadcrumb__link:focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+}
+
+/* ── Home Icon (Mobile) ───────────────────────────────────── */
+.breadcrumb__label {
+    display: none;
+}
+
+@media (min-width: 641px) {
+    .breadcrumb__label {
+        display: inline;
+    }
+}
+
+/* ── Current Page ─────────────────────────────────────────── */
+.breadcrumb__current {
+    font-size: var(--text-body-sm);
+    font-weight: 500;
+    color: var(--color-navy-700);
+    padding: var(--space-1) var(--space-2);
+}
+
+/* ── Separator ────────────────────────────────────────────── */
+.breadcrumb__separator {
+    color: var(--neutral-400);
+    flex-shrink: 0;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .breadcrumb {
+        padding: var(--space-3) 0;
+    }
+
+    .breadcrumb__link,
+    .breadcrumb__current {
+        font-size: var(--text-caption);
+    }
+
+    /* Hide middle items on mobile, show only first and last */
+    .breadcrumb__item:not(:first-child):not(:last-child) {
+        display: none;
+    }
+
+    /* Add ellipsis between first and last on mobile */
+    .breadcrumb__item:first-child::after {
+        content: '...';
+        color: var(--neutral-400);
+        margin-left: var(--space-2);
+    }
+
+    /* But only if there are more than 2 items total */
+    .breadcrumb__list:has(.breadcrumb__item:nth-child(3)) .breadcrumb__item:first-child::after {
+        display: inline;
+    }
+
+    .breadcrumb__list:not(:has(.breadcrumb__item:nth-child(3))) .breadcrumb__item:first-child::after {
+        display: none;
+    }
+}

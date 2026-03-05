@@ -1,0 +1,158 @@
+/* ════════════════════════════════════════════════════════════
+   PrimeServe — Secondary Navigation
+   Category dropdowns below main navbar
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Secondary Nav Container ──────────────────────── */
+.secondary-nav {
+    position: sticky;
+    top: 60px; /* Below primary navbar on mobile */
+    z-index: calc(var(--z-sticky) - 1);
+    width: 100%;
+    background: var(--color-navy-900);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    /* Hidden on mobile by default — show on tablet+ */
+    display: none;
+}
+
+@media (min-width: 769px) {
+    .secondary-nav {
+        display: block;
+    }
+}
+
+@media (min-width: 1025px) {
+    .secondary-nav {
+        top: 72px; /* Below primary navbar on desktop */
+    }
+}
+
+/* ── Inner Container ───────────────────────────── */
+.secondary-nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: var(--container-2xl);
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+    gap: var(--space-1);
+    min-height: 48px;
+}
+
+@media (min-width: 1025px) {
+    .secondary-nav__inner {
+        padding: 0 var(--space-8);
+        gap: var(--space-2);
+    }
+}
+
+/* ── Category Item (Wrapper) ───────────────────── */
+.secondary-nav__item {
+    position: relative;
+}
+
+/* ── Trigger Button ────────────────────────────── */
+.secondary-nav__trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-body-sm);
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    background: none;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color var(--duration-fast) var(--ease-default),
+        background-color var(--duration-fast) var(--ease-default);
+}
+
+@media (min-width: 1025px) {
+    .secondary-nav__trigger {
+        font-size: var(--text-body);
+        padding: var(--space-2) var(--space-4);
+    }
+}
+
+.secondary-nav__trigger:hover {
+    color: var(--neutral-0);
+    background-color: rgba(6, 148, 162, 0.15);
+}
+
+.secondary-nav__trigger--active {
+    color: var(--neutral-0);
+    background-color: rgba(6, 148, 162, 0.2);
+}
+
+/* ── Chevron Icon ──────────────────────────────── */
+.secondary-nav__chevron {
+    transition: transform var(--duration-fast) var(--ease-default);
+}
+
+.secondary-nav__chevron--open {
+    transform: rotate(180deg);
+}
+
+/* ── Dropdown Menu ─────────────────────────────── */
+.secondary-nav__dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 220px;
+    background: var(--glass-heavy-bg);
+    backdrop-filter: blur(var(--glass-heavy-blur));
+    -webkit-backdrop-filter: blur(var(--glass-heavy-blur));
+    border: var(--glass-heavy-border);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(6px);
+    transition: opacity var(--duration-normal) var(--ease-default),
+        visibility var(--duration-normal) var(--ease-default),
+        transform var(--duration-normal) var(--ease-default);
+    z-index: var(--z-dropdown);
+}
+
+.secondary-nav__dropdown--open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ── Dropdown Items ────────────────────────────── */
+.secondary-nav__dropdown-item {
+    display: block;
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-body-sm);
+    font-weight: 400;
+    color: var(--neutral-700);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: all var(--duration-fast) var(--ease-default);
+}
+
+.secondary-nav__dropdown-item:hover {
+    color: var(--color-teal);
+    background-color: var(--color-teal-50);
+    padding-left: var(--space-5);
+}
+
+/* ── "View All" Highlight ──────────────────────── */
+.secondary-nav__dropdown-item--highlight {
+    margin-top: var(--space-1);
+    padding-top: calc(var(--space-2) + 1px);
+    border-top: 1px solid var(--neutral-200);
+    font-weight: 600;
+    color: var(--color-teal);
+}
+
+.secondary-nav__dropdown-item--highlight:hover {
+    background: var(--gradient-subtle);
+    color: var(--color-navy);
+}
