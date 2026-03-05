@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, FlaskConical, PenTool, Coffee } from 'lucide-react';
 import { Container } from '../ui';
 import './CategoryCards.css';
@@ -61,9 +62,9 @@ export function CategoryCards() {
                     {categories.map((cat, index) => {
                         const Icon = cat.icon;
                         return (
-                            <a
+                            <Link
                                 key={cat.id}
-                                href={`/products?category=${cat.slug}`}
+                                to={`/products?category=${cat.slug}`}
                                 className={`category-card animate-fade-in-up delay-${index + 1}`}
                                 aria-label={`Browse ${cat.name}`}
                             >
@@ -93,7 +94,7 @@ export function CategoryCards() {
                                         Explore <ArrowRight />
                                     </span>
                                 </div>
-                            </a>
+                            </Link>
                         );
                     })}
                 </div>

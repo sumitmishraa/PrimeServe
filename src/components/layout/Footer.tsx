@@ -15,12 +15,12 @@ import {
 import './Footer.css';
 
 const QUICK_LINKS = [
-    { label: 'My Account', path: '/my-account' },
-    { label: 'My Orders', path: '/my-orders' },
     { label: 'About Us', path: '/about' },
     { label: 'Contact Us', path: '/contact' },
     { label: 'Pro Plan Features', path: '/pro' },
     { label: 'Careers', path: '/careers' },
+    { label: 'Credit Terms', path: '/credit-info' },
+    { label: 'Apply for Credit', path: '/apply-credit' },
 ];
 
 const CATEGORY_LINKS = [
@@ -126,10 +126,10 @@ export function Footer() {
                         </div>
 
                         {/* CTA Button */}
-                        <a href="/credit-info" className="footer__credit-btn" target="_blank" rel="noopener noreferrer">
+                        <Link to="/credit-info" className="footer__credit-btn">
                             <HelpCircle size={16} />
                             Learn About Credit Terms
-                        </a>
+                        </Link>
 
                         {/* Keep trust badges */}
                         <div className="footer__trust">
@@ -157,12 +157,9 @@ export function Footer() {
                         © {new Date().getFullYear()} PrimeServe. All rights reserved.
                     </p>
                     <nav className="footer__legal" aria-label="Legal links">
-                        <Link to="/terms" className="footer__legal-link">Terms of Service</Link>
-                        <Link to="/privacy" className="footer__legal-link">Privacy Policy</Link>
-                        <Link to="/shipping" className="footer__legal-link">Shipping Policy</Link>
-                        <Link to="/shipping" className="footer__legal-link">Return and Refund Policy</Link>
-                        <Link to="/shipping" className="footer__legal-link">Security Policy</Link>
-                        <Link to="/shipping" className="footer__legal-link">FAQ</Link>
+                        <span className="footer__legal-link">Terms of Service</span>
+                        <span className="footer__legal-link">Privacy Policy</span>
+                        <span className="footer__legal-link">Shipping Policy</span>
                     </nav>
                 </div>
             </div>

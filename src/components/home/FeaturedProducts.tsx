@@ -1,5 +1,8 @@
-import { Heart, ShoppingCart, Package, ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Heart, ShoppingCart, Package, ArrowRight, Check } from 'lucide-react';
 import { Button, Badge, Container } from '../ui';
+import { useCartStore } from '../../stores/cartStore';
 import './FeaturedProducts.css';
 
 const dummyProducts = [
@@ -32,6 +35,41 @@ function StockBadge({ status }: { status: 'in-stock' | 'low-stock' | 'out-of-sto
 }
 
 export function FeaturedProducts() {
+    const navigate = useNavigate();
+    const addItem = useCartStore((s) => s.addItem);
+    const [addedId, setAddedId] = useState<string | null>(null);
+
+    const handleAddToCart = (product: typeof dummyProducts[0]) => {
+        addItem(
+            {
+                id: product.id,
+                name: product.name,
+                slug: product.id,
+                sku: product.sku,
+                description: product.name,
+                shortDescription: product.name,
+                categoryId: '',
+                categoryName: '',
+                brandId: '',
+                brandName: '',
+                price: product.price * 100,
+                pricingTiers: [],
+                images: [],
+                stock: 100,
+                stockStatus: product.stock,
+                unit: 'piece',
+                minOrderQty: 1,
+                isFeatured: true,
+                rating: 0,
+                reviewCount: 0,
+                tags: [],
+            },
+            1
+        );
+        setAddedId(product.id);
+        setTimeout(() => setAddedId(null), 1500);
+    };
+
     return (
         <section className="featured" aria-label="Featured products">
             <Container maxWidth="2xl">
@@ -43,7 +81,7 @@ export function FeaturedProducts() {
                             Discover our most re-ordered supplies. Buy in bulk to unlock deep discounts and ensure consistent quality across all your branches.
                         </p>
                     </div>
-                    <Button variant="secondary" size="sm" icon={<ArrowRight />} iconPosition="right">
+                    <Button variant="secondary" size="sm" icon={<ArrowRight />} iconPosition="right" onClick={() => navigate('/products')}>
                         View All Products
                     </Button>
                 </div>
@@ -83,10 +121,11 @@ export function FeaturedProducts() {
                                     variant="teal"
                                     size="sm"
                                     fullWidth
-                                    icon={<ShoppingCart />}
+                                    icon={addedId === product.id ? <Check /> : <ShoppingCart />}
                                     className="product-card__action"
+                                    onClick={() => handleAddToCart(product)}
                                 >
-                                    Add to Cart
+                                    {addedId === product.id ? 'Added!' : 'Add to Cart'}
                                 </Button>
                             </div>
                         </article>

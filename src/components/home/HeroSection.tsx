@@ -1,8 +1,11 @@
+import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Shield, Headphones, TrendingUp, Package, Sparkles, Building2, Truck, CreditCard, ClipboardList } from 'lucide-react';
 import { Button, Container } from '../ui';
 import './HeroSection.css';
 
 export function HeroSection() {
+    const navigate = useNavigate();
+
     return (
         <section className="hero" aria-label="Hero banner">
             <Container maxWidth="2xl">
@@ -27,10 +30,10 @@ export function HeroSection() {
                         </p>
 
                         <div className="hero__ctas">
-                            <Button size="lg" icon={<ArrowRight />} iconPosition="right">
+                            <Button size="lg" icon={<ArrowRight />} iconPosition="right" onClick={() => navigate('/products')}>
                                 Browse Products
                             </Button>
-                            <button className="hero__cta-secondary">
+                            <button className="hero__cta-secondary" onClick={() => navigate('/pro')}>
                                 <Sparkles size={16} style={{ marginRight: 8, display: 'inline' }} />
                                 Unlock Pro Benefits
                             </button>

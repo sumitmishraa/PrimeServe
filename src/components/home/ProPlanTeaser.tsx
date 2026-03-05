@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { Zap, ArrowRight, Check, TrendingDown, CreditCard, Truck, UserCheck, Lock, Gift } from 'lucide-react';
 import { Container } from '../ui';
 import './ProPlanTeaser.css';
@@ -54,6 +55,8 @@ const proFeatures = [
 ];
 
 export function ProPlanTeaser() {
+    const navigate = useNavigate();
+
     return (
         <section className="pro-teaser" aria-label="Pro plan">
             <Container maxWidth="2xl">
@@ -82,7 +85,7 @@ export function ProPlanTeaser() {
                         </div>
 
                         <div className="pro-teaser__ctas">
-                            <button className="pro-teaser__cta-primary">
+                            <button className="pro-teaser__cta-primary" onClick={() => navigate('/pro')}>
                                 <Zap />
                                 Upgrade to Pro
                                 <ArrowRight size={16} />
