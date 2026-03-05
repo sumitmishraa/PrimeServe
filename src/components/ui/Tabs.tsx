@@ -90,7 +90,7 @@ export function Tabs({ tabs, defaultTab = 0, onChange }: TabsProps) {
                 {tabs.map((tab, index) => (
                     <button
                         key={index}
-                        ref={(el) => (tabRefs.current[index] = el)}
+                        ref={(el) => { tabRefs.current[index] = el; }}
                         role="tab"
                         aria-selected={activeTab === index}
                         aria-controls={`tabpanel-${index}`}

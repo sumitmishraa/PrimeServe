@@ -5,8 +5,6 @@
 
 import type {
     Product,
-    Category,
-    SubCategory,
     User,
     Order,
     Address,
@@ -15,7 +13,6 @@ import type {
     CreditTransaction,
     CategoryWithSubs,
     PricingTier,
-    OrderStatus,
 } from '../types';
 
 // ── Categories with Subcategories ─────────────────────────
